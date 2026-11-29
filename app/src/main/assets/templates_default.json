@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "hormozi_bold",
+      "name": "Hormozi Bold",
+      "type": "caption",
+      "fontFamily": "Montserrat",
+      "fontWeight": "ExtraBold",
+      "fontSize": 46,
+      "textColor": "#FFFFFF",
+      "activeWordColor": "#F5D90A",
+      "strokeColor": "#000000",
+      "strokeWidth": 6,
+      "position": "center_bottom",
+      "animation": "none",
+      "backgroundStyle": "none",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "karaoke_pop",
+      "name": "Karaoke Pop",
+      "type": "caption",
+      "fontFamily": "Poppins",
+      "fontWeight": "Bold",
+      "fontSize": 40,
+      "textColor": "#FFFFFF",
+      "activeWordColor": "#B8F53D",
+      "strokeColor": "#000000",
+      "strokeWidth": 4,
+      "position": "lower_third",
+      "animation": "pop",
+      "backgroundStyle": "none",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "clean_minimal",
+      "name": "Clean Minimal",
+      "type": "caption",
+      "fontFamily": "Inter",
+      "fontWeight": "SemiBold",
+      "fontSize": 32,
+      "textColor": "#FFFFFF",
+      "activeWordColor": "#FFFFFF",
+      "strokeColor": "#000000",
+      "strokeWidth": 2,
+      "position": "bottom_safe",
+      "animation": "none",
+      "backgroundStyle": "soft_shadow",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "neon_glow",
+      "name": "Neon Glow",
+      "type": "caption",
+      "fontFamily": "Bebas Neue",
+      "fontWeight": "Regular",
+      "fontSize": 52,
+      "textColor": "#FFFFFF",
+      "activeWordColor": "#B8F53D",
+      "strokeColor": "#7A3BFF",
+      "strokeWidth": 3,
+      "position": "center",
+      "animation": "glow",
+      "backgroundStyle": "none",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "roman_urdu",
+      "name": "Roman Urdu/Hindi",
+      "type": "caption",
+      "fontFamily": "Inter",
+      "fontWeight": "Bold",
+      "fontSize": 36,
+      "textColor": "#FFFFFF",
+      "activeWordColor": "#B8F53D",
+      "strokeColor": "#000000",
+      "strokeWidth": 4,
+      "position": "lower_third",
+      "animation": "none",
+      "backgroundStyle": "none",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "facecam_top",
+      "name": "Facecam Top",
+      "type": "layout",
+      "animation": "none",
+      "backgroundStyle": "video_bottom_facecam_top",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "facecam_bottom",
+      "name": "Facecam Bottom",
+      "type": "layout",
+      "animation": "none",
+      "backgroundStyle": "video_top_facecam_bottom",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "full_video",
+      "name": "Full Video",
+      "type": "layout",
+      "animation": "none",
+      "backgroundStyle": "letterbox",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "split_screen",
+      "name": "Split Screen",
+      "type": "layout",
+      "animation": "none",
+      "backgroundStyle": "split",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "blur_fill",
+      "name": "Blur Fill",
+      "type": "layout",
+      "animation": "none",
+      "backgroundStyle": "blur_fill",
+      "previewImageUrl": ""
+    },
+    {
+      "id": "podcast_duo",
+      "name": "Podcast Duo",
+      "type": "layout",
+      "animation": "none",
+      "backgroundStyle": "podcast_duo",
+      "previewImageUrl": ""
+    }
+  ]
+}

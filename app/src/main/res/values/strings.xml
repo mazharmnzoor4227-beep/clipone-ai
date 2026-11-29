@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ClipOne AI</string>
+    <string name="paste_hint">Paste YouTube video or live link</string>
+    <string name="make_clips">Make Clips</string>
+</resources>
