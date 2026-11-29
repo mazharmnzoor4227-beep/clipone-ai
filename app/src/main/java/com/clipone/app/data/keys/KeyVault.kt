@@ -4,7 +4,7 @@ import android.content.Context
 import android.util.Base64
 import android.util.Log
 import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKeys
+import androidx.security.crypto.MasterKey
 
 /**
  * Keys never leave the device except to their own provider when testing a key
@@ -14,7 +14,7 @@ class KeyVault(context: Context) {
     private val prefs = EncryptedSharedPreferences.create(
         context,
         "clipone_keys",
-        MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC),
+        MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
         EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
     )
@@ -31,9 +31,10 @@ class KeyVault(context: Context) {
         for ((k, v) in prefs.all) {
             if (!k.startsWith("key_")) continue
             val id = k.removePrefix("key_")
-            val provider = prefs.getString("prov_$id", ProviderDetector.detect(v)) ?: "?"
+            val rawStr = v as? String ?: continue
+            val provider = prefs.getString("prov_$id", ProviderDetector.detect(rawStr)) ?: "?"
             val status = prefs.getString("status_$id", "Unknown") ?: "Unknown"
-            val raw = try { String(Base64.decode(v, Base64.NO_WRAP)) } catch (e: Exception) { v }
+            val raw = try { String(Base64.decode(rawStr, Base64.NO_WRAP), Charsets.UTF_8) } catch (e: Exception) { rawStr }
             out.add(Entry(id, provider, mask(raw), status))
         }
         return out
@@ -51,7 +52,7 @@ class KeyVault(context: Context) {
 
     fun rawKey(id: String): String? {
         val v = prefs.getString("key_$id", null) ?: return null
-        return try { String(Base64.decode(v, Base64.NO_WRAP)) } catch (e: Exception) {
+        return try { String(Base64.decode(v, Base64.NO_WRAP), Charsets.UTF_8) } catch (e: Exception) {
             Log.w("KeyVault", "decode failed"); null
         }
     }

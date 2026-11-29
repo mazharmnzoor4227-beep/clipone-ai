@@ -12,7 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.automirrored.filled.VideoLibrary
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -29,7 +29,9 @@ import androidx.compose.ui.unit.sp
 import com.clipone.app.ClipOneApp
 import com.clipone.app.core.*
 import com.clipone.app.logic.Frames
-import com.clipone.app.logic.DURATIONS
+import com.clipone.app.logic.Durations
+import com.clipone.app.logic.JobRunner
+import kotlinx.coroutines.launch
 import com.clipone.app.logic.RightsGate
 import com.clipone.app.ui.common.clickableNoRipple
 
@@ -61,7 +63,7 @@ fun HomeScreen(onJobStarted: (String) -> Unit, onOpenSettings: () -> Unit, onOpe
             Text("ClipOne AI", color = Palette.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 22.sp)
             Spacer(Modifier.weight(1f))
             IconButton(onClick = onOpenSettings) { Icon(Icons.Default.Settings, "Settings", tint = Palette.TextSecondary) }
-            IconButton(onClick = onOpenLibrary) { Icon(Icons.AutoMirrored.Filled.VideoLibrary, "Library", tint = Palette.TextSecondary) }
+            IconButton(onClick = onOpenLibrary) { Icon(Icons.Filled.VideoLibrary, "Library", tint = Palette.TextSecondary) }
         }
         Spacer(Modifier.height(16.dp))
 
@@ -78,7 +80,8 @@ fun HomeScreen(onJobStarted: (String) -> Unit, onOpenSettings: () -> Unit, onOpe
                     cursorColor = Palette.Accent,
                     focusedTextColor = Palette.TextPrimary,
                     unfocusedTextColor = Palette.TextPrimary,
-                    containerColor = Color.Transparent
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent
                 )
             )
             Text(
@@ -100,8 +103,8 @@ fun HomeScreen(onJobStarted: (String) -> Unit, onOpenSettings: () -> Unit, onOpe
         Spacer(Modifier.height(20.dp))
         SectionTitle("Clip duration")
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(DURATIONS) { d ->
-                ChipPill("$d s", selected = duration == d) { duration = d }
+            items(Durations.ALL) { d ->
+                ChipPill("$d s", selected = duration == d, onClick = { duration = d })
             }
         }
 

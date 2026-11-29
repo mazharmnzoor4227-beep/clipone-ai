@@ -5,7 +5,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Style
-import androidx.compose.material.icons.automirrored.filled.VideoLibrary
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,7 +24,7 @@ import com.clipone.app.ui.templates.TemplatesScreen
 data class BottomTab(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
 val TABS = listOf(
     BottomTab("home", "Home", Icons.Filled.Home),
-    BottomTab("library", "Clips", Icons.AutoMirrored.Filled.VideoLibrary),
+    BottomTab("library", "Clips", Icons.Filled.VideoLibrary),
     BottomTab("templates", "Templates", Icons.Filled.Style),
     BottomTab("settings", "Settings", Icons.Filled.Settings)
 )
