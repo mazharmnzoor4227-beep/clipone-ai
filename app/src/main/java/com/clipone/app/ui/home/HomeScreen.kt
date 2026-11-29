@@ -192,6 +192,6 @@ private suspend fun startJob(
         aiKey = app.keyVault.all().firstOrNull()?.let { app.keyVault.rawKey(it.id) }
     ).fold(
         onSuccess = { onJobStarted(it) },
-        onFailure = { onError("Could not start: ${'$'}{it.message ?: "unknown error"}") }
+        onFailure = { onError("Could not start: " + (it.message ?: "unknown error")) }
     )
 }
